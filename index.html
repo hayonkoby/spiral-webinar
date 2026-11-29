@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>וובינר ספירל | מקור הכנסה נוסף, לצד החיים שלכם</title>
-<meta name="description" content="וובינר היכרות בזום עם ספירל, הבית ליזמות של זואי לסרי וקובי חיון: איך המודל העסקי עובד, איך נוצרת הכנסה ומה כולל הליווי. ללא עלות וללא התחייבות.">
+<meta name="description" content="וובינר היכרות בזום עם ספירל: ליווי עסקי צמוד ללא עלות, זום שבועי, מפגשי אימון והדרכות. איך המודל עובד ואיך נוצרת הכנסה.">
 <meta property="og:title" content="וובינר ספירל: מקור פרנסה נוסף, בקצב שלכם">
 <meta property="og:description" content="וובינר היכרות בזום, ללא עלות וללא התחייבות. עם זואי לסרי וקובי חיון.">
 <meta property="og:type" content="website">
@@ -135,9 +135,6 @@ input[type=tel],input[type=email]{direction:ltr;text-align:right}
 form input.hp{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;clip-path:inset(50%);pointer-events:none}
 .btn:disabled{opacity:.6;cursor:wait}
 .facts .flogo{width:170px;mix-blend-mode:multiply;margin-bottom:22px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;margin-top:36px}
-.gallery img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--white);border:1px solid var(--line);border-radius:8px}
-.gallery figcaption{margin-top:8px;font-size:.92rem;color:var(--muted)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin-bottom:20px;line-height:1.5}
 .consent input{margin-top:3px}
 form .btn,.on-navy form .btn{width:100%;border-color:var(--navy)}
@@ -171,7 +168,38 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
 .sticky{display:none}
 [hidden]{display:none!important}
 
+.offer{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(24px,5vw,70px);align-items:end}
+.price{border:1px solid var(--line-dark);border-top:6px solid var(--yellow);padding:22px 24px}
+.price b{display:block;color:var(--yellow);font-size:clamp(3.6rem,8vw,6rem);line-height:1;font-weight:800;margin-bottom:10px;text-align:start}
+.price span{display:block;line-height:1.45}
+.ledger{list-style:none;margin-block:48px 24px}
+.ledger li{display:grid;grid-template-columns:.8fr 1.6fr;gap:20px;padding-block:22px;border-top:1px solid var(--line-dark);align-items:baseline}
+.ledger h3{margin:0;color:var(--yellow);font-size:1.4rem}
+.ledger p{color:var(--soft)}
+.fine{font-size:.9rem;color:var(--soft);margin-bottom:26px;max-width:75ch}
+.compare{width:100%;border-collapse:collapse;margin-top:34px;line-height:1.45}
+.compare th,.compare td{padding:16px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+.compare thead th{font-size:1.25rem;border-bottom:3px solid var(--navy)}
+.compare tbody td:first-of-type{color:var(--muted)}
+.compare td:last-child,.compare thead th:last-child{background:var(--yellow-soft);font-weight:700}
+.family .ticks li{border-color:#C9C6BC}
+.family .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.ticks{list-style:none;margin-block:24px 30px}
+.ticks li{padding-block:12px;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.ticks li::before{content:"✓";font-weight:800}
+.vimeo{position:relative;aspect-ratio:1;background:var(--white);border-radius:8px;overflow:hidden}
+.vimeo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.family figure{width:100%;max-width:500px;margin-inline:auto}
+.family figcaption{margin-top:10px;font-weight:700;text-align:center}
+.path{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px}
+.path li{border-top:4px solid var(--navy);padding-block:20px 8px;padding-inline-end:30px}
+.path span{display:inline-block;background:var(--yellow);padding:2px 12px;font-weight:700;font-size:.9rem;margin-bottom:12px}
+.path p{color:var(--muted)}
+
 @media (max-width:860px){
+  .offer,.family .wrap,.path{grid-template-columns:1fr}
+  .ledger li{grid-template-columns:1fr;gap:4px}
+  .path li{padding-inline-end:0;margin-bottom:18px}
   .hero .wrap,.split,.register .wrap,.people,.fit{grid-template-columns:1fr}
   .hero figure{max-width:480px;margin-inline:auto;width:100%}
   .hero figure::before{inset:18px -8px -10px 18px}
@@ -185,8 +213,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
 }
 @media (max-width:600px){
   body{padding-bottom:78px}
+  .compare{font-size:.88rem}
+  .compare th,.compare td{padding:12px 7px}
+  .compare thead th{font-size:1rem}
   .two{grid-template-columns:1fr}
-  .gallery{grid-template-columns:1fr 1fr;gap:18px 12px}
   header .wrap{height:60px}
   .hero{padding-block:22px 48px}
   .hero h1{font-size:2rem;margin-bottom:14px}
@@ -230,7 +260,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
     <div>
       <p class="eyebrow">וובינר היכרות בזום · ללא עלות וללא התחייבות</p>
       <h1>מה אם הייתם בונים <span class="mark">מקור פרנסה משלכם</span>, בלי לעזוב את מה שיש לכם היום?</h1>
-      <p class="lead">בוובינר נראה לכם איך עובדת ספירל: הבית ליזמות ולצמיחה אישית של זואי לסרי וקובי חיון, על התשתית העסקית של חברת Forever.</p>
+      <p class="lead">ספירל היא הבית ליזמות ולצמיחה אישית של זואי לסרי וקובי חיון, על התשתית העסקית של Forever. <strong>עם זום שבועי, מפגשי אימון והדרכות, והליווי ללא עלות.</strong></p>
       <div class="next" id="nextBox">
         <p><small>המפגש הקרוב</small><strong id="nextLabel">יום חמישי, 10.12 בשעה 20:00</strong></p>
         <div class="count" id="count" aria-hidden="true">
@@ -264,6 +294,68 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
   </div>
 </section>
 
+<section class="on-navy" id="support">
+  <div class="wrap">
+    <div class="offer">
+      <div>
+        <p class="eyebrow">הלב של ספירל</p>
+        <h2>ליווי עסקי צמוד, בדרך להצלחה שלכם</h2>
+        <p class="lead">רוב האנשים לא נעצרים בגלל חוסר רצון. הם נעצרים כי הם לבד: לא יודעים מה הצעד הבא, ואין את מי לשאול. בספירל בנינו מסגרת שלמה כדי שזה לא יקרה לכם.</p>
+      </div>
+      <p class="price"><b><bdi dir="ltr">₪0</bdi></b><span>ההכשרה והליווי של ספירל ניתנים לחברי הצוות ללא עלות</span></p>
+    </div>
+    <ul class="ledger">
+      <li><h3>זום שבועי</h3><p>מפגש קבוע של הצוות: לומדים נושא, משתפים מה עבד ומה לא, ויוצאים עם משימות לשבוע הקרוב.</p></li>
+      <li><h3>מפגשי אימון</h3><p>אימון עסקי ואישי: מגדירים יעד, מפרקים אותו לצעדים, מזהים הרגלים וחסמים ומתקנים בזמן.</p></li>
+      <li><h3>הדרכות מקצועיות</h3><p>היכרות עם המוצרים, הבנת המודל העסקי, שיחות מכירה, טיפול בהתנגדויות ובניית צוות.</p></li>
+      <li><h3>שיווק דיגיטלי ונטוורקינג</h3><p>איך יוצרים תוכן, איך פותחים שיחה, ואיך בונים קשרים בוואטסאפ וברשתות בלי להציק.</p></li>
+      <li><h3>שיטת עבודה ומעקב</h3><p>שיטת התחנות של ספירל וניהול לקוחות ב-CRM: לכל לקוח יש צעד הבא ברור, ושום שיחה לא נופלת בין הכיסאות.</p></li>
+      <li><h3>התפתחות אישית</h3><p>חזון, ביטחון עצמי, מנהיגות וניהול זמן. עסק צומח כשהאדם שמוביל אותו צומח.</p></li>
+      <li><h3>זמינות בין המפגשים</h3><p>שאלה לפני שיחה חשובה לא צריכה לחכות לשבוע הבא. הקבוצה והמלווים בוואטסאפ.</p></li>
+    </ul>
+    <p class="fine">הליווי וההכשרה אינם בתשלום. בניית העסק ב-Forever כרוכה ברכישת מוצרים, ומתחילה בערכת ״הצעד הראשון״. את הכול נציג בשקיפות בוובינר.</p>
+    <a class="btn" href="#register">אני רוצה לשמוע על הליווי</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">ההבדל</p>
+    <h2>להתחיל לבד, או להתחיל עם ספירל</h2>
+    <table class="compare">
+      <thead><tr><td></td><th scope="col">לבד</th><th scope="col">עם ספירל</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">הצעד הראשון</th><td>מנחשים מאיפה מתחילים</td><td>מסלול ומשימות ברורות</td></tr>
+        <tr><th scope="row">למידה</th><td>סרטונים אקראיים ברשת</td><td>זום שבועי והדרכות מסודרות</td></tr>
+        <tr><th scope="row">כשנתקעים</th><td>נשארים עם השאלה</td><td>מפגשי אימון וזמינות בוואטסאפ</td></tr>
+        <tr><th scope="row">מעקב לקוחות</th><td>מהזיכרון</td><td>שיטת התחנות ו-CRM</td></tr>
+        <tr><th scope="row">מוטיבציה</th><td>תלויה רק בכם</td><td>קהילה שמתקדמת יחד</td></tr>
+        <tr><th scope="row">עלות הליווי</th><td>קורסים ויועצים בתשלום</td><td>ללא עלות לחברי הצוות</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="family sand">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">משפחה של הצלחה</p>
+      <h2>בספירל מצליחים ביחד</h2>
+      <p class="lead">קהילה של אנשים שמפרגנים, משתפים ידע, מתייעצים ודוחפים זה את זה קדימה. חלקם כבר מנהלים עסקים, חלקם בתחילת הדרך, ורבים התחילו כשכירים בלי שום ניסיון.</p>
+      <ul class="ticks">
+        <li>לא מתחילים מדף חלק: לומדים ממי שכבר עשה</li>
+        <li>יש מי שחוגג איתכם הצלחה, ויש מי שמרים אתכם כשקשה</li>
+        <li>כל אחד מתקדם בקצב שלו, ואף אחד לא נשאר לבד</li>
+      </ul>
+      <a class="btn" href="#register">להצטרף לוובינר</a>
+    </div>
+    <figure>
+      <div class="vimeo"><iframe src="https://player.vimeo.com/video/1209422291?badge=0&amp;autopause=0&amp;dnt=1" title="חברי ספירל מספרים" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe></div>
+      <figcaption>חברי ספירל מספרים</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section>
   <div class="wrap split">
     <div>
@@ -276,6 +368,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
       <li><h3>עצמאים</h3><p>כשאתם לא עובדים, ההכנסה נעצרת. כאן אפשר להוסיף פעילות שמשתלבת עם העסק הקיים ועם הלקוחות שכבר מכירים אתכם.</p></li>
       <li><h3>יזמים</h3><p>רוצים לבנות נכס עסקי: לקוחות חוזרים וצוות שגדל, שיכולים להפוך עם הזמן להכנסה מתמשכת. זה נבנה בעבודה, לא ביום אחד.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="sand">
+  <div class="wrap">
+    <p class="eyebrow">הדרך</p>
+    <h2>90 הימים הראשונים, צעד אחר צעד</h2>
+    <p class="lead">לא זורקים אתכם למים. זה מסלול לדוגמה, והקצב מותאם לזמן שיש לכם.</p>
+    <ol class="path">
+      <li><span>חודש ראשון</span><h3>לומדים ומתנסים</h3><p>מכירים את המוצרים מניסיון אישי, בונים את הסיפור שלכם, מכינים רשימת קשרים ופותחים שיחות ראשונות.</p></li>
+      <li><span>חודש שני</span><h3>יוצאים לדרך</h3><p>מייצרים תוכן, מזמינים מתעניינים למפגשים, צוברים לקוחות ראשונים ולומדים מכל שיחה.</p></li>
+      <li><span>חודש שלישי</span><h3>בונים שגרה</h3><p>שגרת מכירות ומעקב, לקוחות חוזרים, ולמי שרוצה: צירוף שותפים ראשונים וליווי שלהם.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -297,17 +402,18 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
 
 <section>
   <div class="wrap">
-    <p class="eyebrow">הערך המוסף של ספירל</p>
+    <p class="eyebrow">התשתית שמאחוריכם</p>
     <h2>את המוצרים והתשתית נותנת Forever.<br>את הדרך אתם לא עוברים לבד.</h2>
-    <p class="lead">לא צריך לפתח מוצר, להקים ייצור או לבנות לוגיסטיקה. בספירל אנחנו מתמקדים בכם: ללמוד יזמות, שהיא מיומנות שאפשר לרכוש.</p>
+    <p class="lead">לא צריך לפתח מוצר, להקים ייצור או לבנות לוגיסטיקה.</p>
     <img class="wide" src="assets/booth-zoe.jpg" alt="עמדת התצוגה של ספירל עם מוצרי Forever, ולצידה זואי" width="1400" height="1006" loading="lazy">
     <p class="caption">הדמיה של עמדת ספירל</p>
     <div class="pillars">
-      <div><h3>הכשרה עסקית מעשית</h3><p>איך בונים קהל לקוחות, איך משווקים ואיך מפתחים פעילות עסקית, צעד אחר צעד.</p></div>
-      <div><h3>ליווי אישי</h3><p>הדרכה, תרגול, אימון עסקי ותמיכה לאורך הדרך, גם כשעולות התלבטויות.</p></div>
-      <div><h3>כלים ומערכות עבודה</h3><p>אתר, מערכת לניהול לקוחות ומעקב אחר הפעילות, כדי שלא תתחילו מדף חלק.</p></div>
-      <div><h3>קהילה מקצועית</h3><p>אנשים שפועלים יחד, משתפים ידע ועוזרים זה לזה להתקדם.</p></div>
+      <div><h3>מלאי, אריזה ומשלוחים</h3><p>המלאי נמצא במחסני Forever ישראל, והאריזה, ההפצה ושירות הלקוחות באחריות החברה.</p></div>
+      <div><h3>אתר חנות משלכם</h3><p>אתר ייעודי ומעוצב למכירת המוצרים, עם תמיכה תפעולית.</p></div>
+      <div><h3>חומרי שיווק ולמידה</h3><p>ספריית פוסטים ופליירים, אתר הדרכות, ערוץ יוטיוב וקורסים מקצועיים.</p></div>
+      <div><h3>אחריות ללקוחות</h3><p>לקוח שאינו שבע רצון לחלוטין זכאי להחזר כספי בתוך 30 יום, לפי מדיניות החברה.</p></div>
     </div>
+    <p class="caption">לפי <a href="https://flpil.co.il/business-opportunity/?agent=85255" target="_blank" rel="noopener">עמוד ההזדמנות העסקית של Forever Israel</a>. התנאים המחייבים הם אלה של החברה.</p>
   </div>
 </section>
 
@@ -351,21 +457,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
         <p class="role">מאמן אישי ועסקי, מרצה ויזם</p>
         <p>״אני לא כאן כדי ללמד אותך רק לשווק, למכור או לתזמן פוסטים. אני כאן כדי להזכיר לך למה בכלל פתחת את העסק הזה, וללוות אותך בדרך להיות הגרסה הכי טובה שלך.״</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">תמונות</p>
-    <h2>מהעולם של ספירל</h2>
-    <div class="gallery">
-      <figure><img src="assets/zoe-portrait.jpg" alt="דיוקן של זואי במסגרת ספירל" loading="lazy"><figcaption>זואי לסרי</figcaption></figure>
-      <figure><img src="assets/team-portrait.jpg" alt="דיוקן במסגרת ספירל" loading="lazy"><figcaption>צוות ספירל</figcaption></figure>
-      <figure><img src="assets/booth.jpg" alt="עמדת התצוגה של ספירל" loading="lazy"><figcaption>הדמיה של עמדת ספירל</figcaption></figure>
-      <figure><img src="assets/freedom.webp" alt="בקבוק Forever Freedom" loading="lazy"><figcaption>Forever Freedom</figcaption></figure>
-      <figure><img src="assets/toothgel.webp" alt="שפופרת Forever Bright Toothgel" loading="lazy"><figcaption>Forever Bright Toothgel</figcaption></figure>
-      <figure><img src="assets/winter.jpg" alt="כרזה: הכן גופך לחורף עם מוצרי Forever" loading="lazy"><figcaption>מוצרי Forever לעונת החורף</figcaption></figure>
     </div>
   </div>
 </section>
@@ -460,7 +551,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
       </details>
       <details>
         <summary>כמה עולה להצטרף?</summary>
-        <p>הוובינר ללא עלות. בהצטרפות להזדמנות העסקית אין דמי זיכיון, אבל בניית העסק מתחילה ברכישת ערכת ״הצעד הראשון״ עם מוצרים וחומרי הדרכה. לפי Forever Israel, מי שמפסיק יכול לקבל החזר מלא על מוצרים שרכש ולא מכר בשנה האחרונה. את התנאים המעודכנים בדקו <a href="https://flpil.co.il/business-opportunity/?agent=85255" target="_blank" rel="noopener">בעמוד הרשמי</a> ושאלו אותנו בוובינר.</p>
+        <p>הוובינר ללא עלות, וגם ההכשרה והליווי של ספירל (זום שבועי, מפגשי אימון והדרכות) אינם בתשלום. בהצטרפות להזדמנות העסקית אין דמי זיכיון, אבל בניית העסק מתחילה ברכישת ערכת ״הצעד הראשון״ עם מוצרים וחומרי הדרכה. לפי Forever Israel, מי שמפסיק יכול לקבל החזר מלא על מוצרים שרכש ולא מכר בשנה האחרונה. את התנאים המעודכנים בדקו <a href="https://flpil.co.il/business-opportunity/?agent=85255" target="_blank" rel="noopener">בעמוד הרשמי</a> ושאלו אותנו בוובינר.</p>
+      </details>
+      <details>
+        <summary>מה כולל הליווי, וכמה הוא עולה?</summary>
+        <p>זום שבועי, מפגשי אימון, הדרכות מקצועיות, שיווק דיגיטלי ונטוורקינג, שיטת עבודה ומעקב, התפתחות אישית וזמינות בין המפגשים. ההכשרה והליווי של ספירל אינם בתשלום. רכישת המוצרים ב-Forever היא בתשלום.</p>
       </details>
       <details>
         <summary>זו הכנסה פסיבית?</summary>
