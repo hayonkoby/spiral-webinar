@@ -48,6 +48,11 @@ h3{font-size:1.3rem;font-weight:700;margin-bottom:6px}
 .on-navy .btn{border-color:var(--yellow)}
 .on-navy .btn:hover{background:transparent;color:var(--yellow)}
 
+.intro{background:var(--navy-deep);padding-block:clamp(0px,2.5vw,32px)}
+.player{position:relative;max-width:var(--wrap);margin-inline:auto}
+.player video{width:100%;aspect-ratio:16/9;background:var(--navy)}
+.sound{position:absolute;inset-inline-start:14px;bottom:14px;min-height:46px;padding:8px 20px;border:2px solid var(--navy);border-radius:12px;background:var(--yellow);color:var(--navy);font:700 1rem Rubik,Arial,sans-serif;cursor:pointer}
+@media (max-width:600px){.sound{position:static;display:block;width:100%;border-radius:0;border:0}}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 header .logo{width:104px;height:42px;object-fit:contain}
@@ -254,6 +259,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
 </header>
 
 <main id="main">
+
+<div class="intro">
+  <div class="player">
+    <video id="intro" muted loop playsinline preload="none" poster="assets/intro-poster.jpg" width="1280" height="720" aria-label="סרטון פתיחה: הרעיון של ספירל. מקור הכנסה אחד אינו מספיק; ספירל היא מרחב להתפתחות אישית, עסקית ויזמות, עם ליווי צמוד וקהילה תומכת, על התשתית של Forever.">
+      <source src="assets/intro.mp4" type="video/mp4">
+    </video>
+    <button type="button" id="sound" class="sound">▶ לצפייה עם מוזיקה</button>
+  </div>
+</div>
 
 <section class="hero">
   <div class="wrap">
@@ -649,6 +663,21 @@ if (upcoming.length) {
   $("dates").innerHTML = "<p>המועדים הנוכחיים הסתיימו.</p>";
   document.querySelector('input[name="date"]').checked = true;
 }
+
+/* סרטון פתיחה: מתנגן בלי קול כשהוא על המסך, ועם מוזיקה בלחיצה */
+const intro = $("intro"), sound = $("sound");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+let withSound = false;
+new IntersectionObserver(([en]) => {
+  if (!en.isIntersecting) intro.pause();
+  else if (!calm && !withSound) intro.play().catch(() => {});
+}, { threshold: .4 }).observe(intro);
+sound.addEventListener("click", () => {
+  withSound = true;
+  intro.muted = false; intro.loop = false; intro.controls = true; intro.currentTime = 0;
+  intro.play();
+  sound.hidden = true;
+});
 
 $("regForm").addEventListener("submit", async e => {
   e.preventDefault();
