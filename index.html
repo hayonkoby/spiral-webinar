@@ -367,7 +367,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
         <button class="btn" type="submit" id="q-send">להרשמה</button>
       </div>
       <input type="text" id="q-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" id="q-consent" required><span>מאשר/ת ליצור איתי קשר. הפרטים נשלחים אלינו דרך FormSubmit. <a href="https://www.spiral-team.space/privacy-policy" target="_blank" rel="noopener">פרטיות</a></span></label>
+      <label class="consent"><input type="checkbox" id="q-consent" required><span>מאשר/ת ליצור איתי קשר. הפרטים נשלחים אלינו דרך FormSubmit ונשמרים במערכת ניהול הלקוחות שלנו. <a href="https://www.spiral-team.space/privacy-policy" target="_blank" rel="noopener">פרטיות</a></span></label>
       <p class="error" id="q-error" role="alert" hidden></p>
       <div class="done" id="q-done" role="status" hidden>
         <p><strong>תודה, ההרשמה נשלחה.</strong> <span id="q-nextText"></span></p>
@@ -598,7 +598,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
         <input type="tel" id="phone" autocomplete="tel" inputmode="tel" required>
       </div>
       <input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" id="consent" required><span>אני מאשר/ת לזואי ולקובי ליצור איתי קשר בנוגע לוובינר ולספירל. הפרטים נשלחים אלינו במייל באמצעות שירות הטפסים FormSubmit. <a href="https://www.spiral-team.space/privacy-policy" target="_blank" rel="noopener">תנאי שימוש ופרטיות</a></span></label>
+      <label class="consent"><input type="checkbox" id="consent" required><span>אני מאשר/ת לזואי ולקובי ליצור איתי קשר בנוגע לוובינר ולספירל. הפרטים נשלחים אלינו במייל באמצעות שירות הטפסים FormSubmit ונשמרים במערכת ניהול הלקוחות שלנו. <a href="https://www.spiral-team.space/privacy-policy" target="_blank" rel="noopener">תנאי שימוש ופרטיות</a></span></label>
       <p class="error" id="error" role="alert" hidden></p>
       <button class="btn" type="submit" id="send">שליחת הרשמה</button>
       <div class="done" id="done" role="status" hidden>
@@ -682,11 +682,11 @@ const SESSIONS = [
 ];
 /* קליטת ליד בבמבי: ממשק "וובינר ספירל" במרכז הממשקים (המזהים גלויים גם בקוד ההטמעה של במבי) */
 const BMBY = { url: "https://bmby.com/shared/AddLead/index.php", intId: "3787", projectId: "10410", representative: "58570" };
-function sendToBmby(first, last, email, phone) {
+function sendToBmby(first, last, email, phone, note) {
   const fd = new FormData();
   const fields = {
     "FieldData[Fname]": first, "FieldData[Lname]": last,
-    "FieldData[Phone_Mobile]": phone, "FieldData[Email]": email,
+    "FieldData[Phone_Mobile]": phone, "FieldData[Email]": email, "FieldData[Remark]": note,
     "FieldData[handleReLid]": "1", "FieldData[representative]": BMBY.representative,
     intId: BMBY.intId, projectId: BMBY.projectId, action: "sendform"
   };
@@ -794,7 +794,7 @@ sound.addEventListener("click", () => {
   send.disabled = true; send.textContent = "שולחים...";
   $(p + "done").hidden = $(p + "fail").hidden = true;
   /* לבמבי שולחים בנפרד מהמייל, כך שתקלה באחד לא תעצור את השני. שדה המלכודת חוסם בוטים */
-  if (!$(p + "hp").value) sendToBmby(first, last, email, phone);
+  if (!$(p + "hp").value) sendToBmby(first, last, email, phone, "וובינר ספירל, מועד שנבחר: " + chosen.value + (src ? ". מקור: " + src : ""));
 
   try {
     const res = await fetch(FORM_URL, {
