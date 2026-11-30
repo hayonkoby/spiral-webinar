@@ -680,6 +680,21 @@ const SESSIONS = [
   "2026-12-17T20:00:00+02:00",
   "2026-12-21T10:30:00+02:00"
 ];
+/* קליטת ליד בבמבי: ממשק "וובינר ספירל" במרכז הממשקים (המזהים גלויים גם בקוד ההטמעה של במבי) */
+const BMBY = { url: "https://bmby.com/shared/AddLead/index.php", intId: "3787", projectId: "10410", representative: "58570" };
+function sendToBmby(first, last, email, phone) {
+  const fd = new FormData();
+  const fields = {
+    "FieldData[Fname]": first, "FieldData[Lname]": last,
+    "FieldData[Phone_Mobile]": phone, "FieldData[Email]": email,
+    "FieldData[handleReLid]": "1", "FieldData[representative]": BMBY.representative,
+    intId: BMBY.intId, projectId: BMBY.projectId, action: "sendform"
+  };
+  Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+  /* no-cors: במבי לא מאפשר לקרוא את התשובה, ולכן שולחים בלי לחכות לה. keepalive שומר על השליחה גם במעבר לדף אחר */
+  fetch(BMBY.url, { method: "POST", mode: "no-cors", keepalive: true, body: fd }).catch(() => {});
+}
+
 /* לאן מעבירים את הנרשם אחרי שההרשמה נשלחה, לפי תאריך המועד */
 const EVENT_LINKS = {
   "2026-12-10": "https://bizlive.co.il/event/90580",
@@ -778,6 +793,9 @@ sound.addEventListener("click", () => {
   const send = $(p + "send"), sendText = send.textContent;
   send.disabled = true; send.textContent = "שולחים...";
   $(p + "done").hidden = $(p + "fail").hidden = true;
+  /* לבמבי שולחים בנפרד מהמייל, כך שתקלה באחד לא תעצור את השני. שדה המלכודת חוסם בוטים */
+  if (!$(p + "hp").value) sendToBmby(first, last, email, phone);
+
   try {
     const res = await fetch(FORM_URL, {
       method: "POST",
