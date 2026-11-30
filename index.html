@@ -370,7 +370,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
       <label class="consent"><input type="checkbox" id="q-consent" required><span>מאשר/ת ליצור איתי קשר. הפרטים נשלחים אלינו דרך FormSubmit. <a href="https://www.spiral-team.space/privacy-policy" target="_blank" rel="noopener">פרטיות</a></span></label>
       <p class="error" id="q-error" role="alert" hidden></p>
       <div class="done" id="q-done" role="status" hidden>
-        <p><strong>תודה, ההרשמה נשלחה.</strong> נחזור אליכם עם קישור הזום.</p>
+        <p><strong>תודה, ההרשמה נשלחה.</strong> <span id="q-nextText"></span></p>
+        <p>לא עברתם אוטומטית? <a id="q-nextLink"><strong>לחצו כאן</strong></a></p>
         <p id="q-calRow">כדי לא לפספס: <a id="q-calLink" target="_blank" rel="noopener"><strong>הוסיפו את המועד ליומן Google</strong></a></p>
       </div>
       <div class="done" id="q-fail" role="alert" hidden>
@@ -601,7 +602,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
       <p class="error" id="error" role="alert" hidden></p>
       <button class="btn" type="submit" id="send">שליחת הרשמה</button>
       <div class="done" id="done" role="status" hidden>
-        <p><strong>תודה, ההרשמה נשלחה.</strong> נחזור אליכם עם קישור הזום.</p>
+        <p><strong>תודה, ההרשמה נשלחה.</strong> <span id="nextText"></span></p>
+        <p>לא עברתם אוטומטית? <a id="nextLink"><strong>לחצו כאן</strong></a></p>
         <p id="calRow">כדי לא לפספס: <a id="calLink" target="_blank" rel="noopener"><strong>הוסיפו את המועד ליומן Google</strong></a></p>
       </div>
       <div class="done" id="fail" role="alert" hidden>
@@ -678,6 +680,12 @@ const SESSIONS = [
   "2026-12-17T20:00:00+02:00",
   "2026-12-21T10:30:00+02:00"
 ];
+/* לאן מעבירים את הנרשם אחרי שההרשמה נשלחה, לפי תאריך המועד */
+const EVENT_LINKS = {
+  "2026-12-10": "https://bizlive.co.il/event/90580",
+  "2026-12-17": "https://bizlive.co.il/event/90581",
+  "2026-12-21": "https://bizlive.co.il/event/90582"
+};
 
 const $ = id => document.getElementById(id);
 const tz = { timeZone: "Asia/Jerusalem" };
@@ -791,6 +799,16 @@ sound.addEventListener("click", () => {
     }
     $(p + "done").hidden = false;
     $(p + "regForm").reset();
+
+    /* מועד מוגדר: מעבר לדף האירוע. "תאריך אחר": מעבר לוואטסאפ להשארת הודעה */
+    const eventUrl = chosen.dataset.start
+      ? EVENT_LINKS[chosen.dataset.start.slice(0, 10)]
+      : `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("שלום, נרשמתי בדף של ספירל ואבקש לתאם תאריך אחר לוובינר.\nשם: " + first + " " + last + "\nנייד: " + phone)}`;
+    if (eventUrl) {
+      $(p + "nextText").textContent = chosen.dataset.start ? "מעבירים אתכם לדף האירוע להשלמת ההרשמה." : "מעבירים אתכם לוואטסאפ להשארת הודעה.";
+      $(p + "nextLink").href = eventUrl;
+      setTimeout(() => location.assign(eventUrl), 1500);
+    }
   } catch {
     const text = "שלום, אני רוצה להירשם לוובינר ספירל\n" + Object.entries(details).map(([k, v]) => k + ": " + v).join("\n");
     $(p + "failLink").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
